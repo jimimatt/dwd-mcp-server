@@ -21,9 +21,7 @@ repos:
       - id: ruff
         args: [--fix]
       - id: ruff-format
-  - repo: https://github.com/RobertCraigie/pyright-python
-    rev: v1.1.414
+  - repo: https://github.com/allganize/ty-pre-commit
+    rev: v1.2.0
     hooks:
-    - id: pyright
-      args:
-        - --project=pyproject.toml
+      - id: ty-check
