@@ -120,6 +120,26 @@ class TestFormatterSnapshots:
     def test_format_alerts(self, snapshot: SnapshotAssertion) -> None:
         assert format_alerts(load_fixture("alerts_aachen.json")) == snapshot
 
+    def test_format_alerts_without_location_has_no_regions(self) -> None:
+        data = load_fixture("alerts_aachen.json")
+        del data["location"]
+
+        (alert,) = format_alerts(data)["alerts"]
+
+        assert alert["regions"] == []
+
+    def test_format_alerts_falls_back_to_english(self) -> None:
+        data = load_fixture("alerts_aachen.json")
+        for key in ("headline_de", "event_de", "description_de", "instruction_de"):
+            del data["alerts"][0][key]
+
+        (alert,) = format_alerts(data)["alerts"]
+
+        assert alert["headline"] == "Official WARNING of WIND GUSTS"
+        assert alert["event"] == "wind gusts"
+        assert alert["description"].startswith("There is a risk of wind gusts")
+        assert alert["instruction"].startswith("Hazard(s) to expect")
+
     def test_format_sources(self, snapshot: SnapshotAssertion) -> None:
         assert format_sources(load_fixture("sources_aachen.json")) == snapshot
 

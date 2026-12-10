@@ -7,10 +7,10 @@
         'description': 'Es treten Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) anfangs aus südwestlicher, später aus westlicher Richtung auf.',
         'effective': 'Mi, 09.12.2026 18:54',
         'event': 'WINDBÖEN',
-        'event_en': None,
+        'event_en': 'wind gusts',
         'expires': 'Do, 10.12.2026 22:00',
         'headline': 'Amtliche WARNUNG vor WINDBÖEN',
-        'headline_en': None,
+        'headline_en': 'Official WARNING of WIND GUSTS',
         'instruction': '''
           Hinweis auf: umherfliegende leichte Gegenstände. 
           Handlungsempfehlungen: 
@@ -18,6 +18,11 @@
         ''',
         'onset': 'Do, 10.12.2026 10:00',
         'regions': list([
+          dict({
+            'district': 'Städteregion Aachen',
+            'name': 'Stadt Aachen',
+            'state': 'Nordrhein-Westfalen',
+          }),
         ]),
         'severity': 'minor',
       }),
@@ -55,7 +60,7 @@
         'precipitation_total_mm': 1.3,
         'temp_max_c': 8.2,
         'temp_min_c': 7.5,
-        'weekday': '2026-12-10',
+        'weekday': 'Donnerstag',
       }),
       dict({
         'condition': 'rain',
@@ -64,7 +69,7 @@
         'precipitation_total_mm': 1.1,
         'temp_max_c': 7.2,
         'temp_min_c': 6.1,
-        'weekday': '2026-12-11',
+        'weekday': 'Freitag',
       }),
     ]),
     'hourly': list([
@@ -303,10 +308,10 @@
         'description': 'Es treten Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) anfangs aus südwestlicher, später aus westlicher Richtung auf.',
         'effective': 'Mi, 09.12.2026 18:54',
         'event': 'WINDBÖEN',
-        'event_en': None,
+        'event_en': 'wind gusts',
         'expires': 'Do, 10.12.2026 22:00',
         'headline': 'Amtliche WARNUNG vor WINDBÖEN',
-        'headline_en': None,
+        'headline_en': 'Official WARNING of WIND GUSTS',
         'instruction': '''
           Hinweis auf: umherfliegende leichte Gegenstände. 
           Handlungsempfehlungen: 
@@ -314,6 +319,11 @@
         ''',
         'onset': 'Do, 10.12.2026 10:00',
         'regions': list([
+          dict({
+            'district': 'Städteregion Aachen',
+            'name': 'Stadt Aachen',
+            'state': 'Nordrhein-Westfalen',
+          }),
         ]),
         'severity': 'minor',
       }),
@@ -339,7 +349,7 @@
         'precipitation_total_mm': 1.3,
         'temp_max_c': 8.2,
         'temp_min_c': 7.5,
-        'weekday': '2026-12-10',
+        'weekday': 'Donnerstag',
       }),
       dict({
         'condition': 'rain',
@@ -348,7 +358,7 @@
         'precipitation_total_mm': 1.1,
         'temp_max_c': 7.2,
         'temp_min_c': 6.1,
-        'weekday': '2026-12-11',
+        'weekday': 'Freitag',
       }),
     ]),
     'days_requested': 1,
