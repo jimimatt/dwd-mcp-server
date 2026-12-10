@@ -1,0 +1,49 @@
+{
+  "weather": {
+    "source_id": 11808,
+    "timestamp": "2026-12-10T16:30:00+01:00",
+    "cloud_cover": 88,
+    "condition": "rain",
+    "dew_point": 8.74,
+    "solar_10": 0.0,
+    "solar_30": 0.0,
+    "solar_60": 0.006,
+    "precipitation_10": 0.7,
+    "precipitation_30": 1.05,
+    "precipitation_60": 0.84,
+    "pressure_msl": 1004.4,
+    "relative_humidity": 98,
+    "visibility": 4206,
+    "wind_direction_10": 280,
+    "wind_direction_30": 277,
+    "wind_direction_60": 273,
+    "wind_speed_10": 27.0,
+    "wind_speed_30": 28.1,
+    "wind_speed_60": 29.2,
+    "wind_gust_direction_10": 290,
+    "wind_gust_direction_30": 290,
+    "wind_gust_direction_60": 290,
+    "wind_gust_speed_10": 40.7,
+    "wind_gust_speed_30": 40.7,
+    "wind_gust_speed_60": 47.2,
+    "sunshine_30": 0,
+    "sunshine_60": 0,
+    "temperature": 9.1,
+    "icon": "rain"
+  },
+  "sources": [
+    {
+      "id": 11808,
+      "dwd_station_id": "15000",
+      "observation_type": "synop",
+      "lat": 50.7983,
+      "lon": 6.02439,
+      "height": 231.0,
+      "station_name": "Aachen-Orsbach",
+      "wmo_station_id": "10505",
+      "first_record": "2026-12-09T10:30:00+01:00",
+      "last_record": "2026-12-10T16:30:00+01:00",
+      "distance": 4909
+    }
+  ]
+}

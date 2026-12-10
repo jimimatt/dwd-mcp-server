@@ -126,6 +126,7 @@ class TestFormatCurrentWeather:
         assert result["station_name"] is None
 
 
+@pytest.mark.live
 class TestBrightSkyClientIntegration:
     """Integration tests for BrightSkyClient.
 

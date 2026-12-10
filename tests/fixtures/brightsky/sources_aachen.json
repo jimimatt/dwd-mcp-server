@@ -1,0 +1,95 @@
+{
+  "sources": [
+    {
+      "id": 5873,
+      "dwd_station_id": "00003",
+      "observation_type": "historical",
+      "lat": 50.7827,
+      "lon": 6.0941,
+      "height": 202.0,
+      "station_name": "Aachen",
+      "wmo_station_id": "10501",
+      "first_record": "2010-01-01T00:00:00+00:00",
+      "last_record": "2011-04-01T00:00:00+00:00",
+      "distance": 1093
+    },
+    {
+      "id": 3483,
+      "dwd_station_id": "00003",
+      "observation_type": "forecast",
+      "lat": 50.78,
+      "lon": 6.1,
+      "height": 202.0,
+      "station_name": "AACHEN",
+      "wmo_station_id": "10501",
+      "first_record": "2026-12-10T13:00:00+00:00",
+      "last_record": "2026-12-20T16:00:00+00:00",
+      "distance": 1248
+    },
+    {
+      "id": 6184,
+      "dwd_station_id": "15000",
+      "observation_type": "current",
+      "lat": 50.8,
+      "lon": 6.03,
+      "height": 231.0,
+      "station_name": "AACHEN-ORSBACH",
+      "wmo_station_id": "10505",
+      "first_record": "2026-12-08T16:00:00+00:00",
+      "last_record": "2026-12-10T15:00:00+00:00",
+      "distance": 4685
+    },
+    {
+      "id": 3848,
+      "dwd_station_id": "15000",
+      "observation_type": "forecast",
+      "lat": 50.8,
+      "lon": 6.03,
+      "height": 231.0,
+      "station_name": "AACHEN-ORSBACH",
+      "wmo_station_id": "10505",
+      "first_record": "2026-12-10T13:00:00+00:00",
+      "last_record": "2026-12-20T16:00:00+00:00",
+      "distance": 4685
+    },
+    {
+      "id": 223869,
+      "dwd_station_id": "15000",
+      "observation_type": "historical",
+      "lat": 50.7983,
+      "lon": 6.0244,
+      "height": 231.03,
+      "station_name": "Aachen-Orsbach",
+      "wmo_station_id": "10505",
+      "first_record": "2011-04-01T00:00:00+00:00",
+      "last_record": "2026-12-09T23:00:00+00:00",
+      "distance": 4908
+    },
+    {
+      "id": 11808,
+      "dwd_station_id": "15000",
+      "observation_type": "synop",
+      "lat": 50.7983,
+      "lon": 6.02439,
+      "height": 231.0,
+      "station_name": "Aachen-Orsbach",
+      "wmo_station_id": "10505",
+      "first_record": "2026-12-09T09:30:00+00:00",
+      "last_record": "2026-12-10T15:30:00+00:00",
+      "distance": 4909
+    },
+    {
+      "id": 4274,
+      "dwd_station_id": null,
+      "observation_type": "forecast",
+      "lat": 50.82,
+      "lon": 6.05,
+      "height": 240.0,
+      "station_name": "AACHEN-RICHTERICH",
+      "wmo_station_id": "P0004",
+      "first_record": "2026-12-10T13:00:00+00:00",
+      "last_record": "2026-12-20T16:00:00+00:00",
+      "distance": 5518
+    }
+  ]
+}

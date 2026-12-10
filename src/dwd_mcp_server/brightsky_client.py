@@ -17,15 +17,23 @@ class BrightSkyError(Exception):
 class BrightSkyClient:
     """Async HTTP client for the Bright Sky API."""
 
-    def __init__(self, base_url: str = BRIGHTSKY_BASE_URL, timeout: float = 30.0) -> None:
+    def __init__(
+        self,
+        base_url: str = BRIGHTSKY_BASE_URL,
+        timeout: float = 30.0,
+        transport: httpx.AsyncBaseTransport | None = None,
+    ) -> None:
         """Initialize the Bright Sky client.
 
         Args:
             base_url: API base URL
             timeout: Request timeout in seconds
+            transport: Optional httpx transport, e.g. ``httpx.MockTransport`` in tests.
+                Defaults to httpx's real network transport.
         """
         self.base_url = base_url.rstrip("/")
         self.timeout = timeout
+        self.transport = transport
 
     async def _request(self, endpoint: str, params: dict[str, Any]) -> dict[str, Any]:
         """Make an HTTP GET request to the API.
@@ -42,7 +50,7 @@ class BrightSkyClient:
         """
         url = f"{self.base_url}{endpoint}"
 
-        async with httpx.AsyncClient(timeout=self.timeout) as client:
+        async with httpx.AsyncClient(timeout=self.timeout, transport=self.transport) as client:
             try:
                 response = await client.get(url, params=params)
                 response.raise_for_status()

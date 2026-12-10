@@ -143,6 +143,19 @@ uv run pytest
 pytest
 ```
 
+The default run is offline: Bright Sky responses are served from recorded JSON
+fixtures in `tests/fixtures/brightsky/` through an `httpx.MockTransport`, and tool
+outputs are compared against [syrupy](https://github.com/syrupy-project/syrupy)
+snapshots in `tests/__snapshots__/`.
+
+```bash
+# Accept an intended change in the formatted output
+uv run pytest --snapshot-update
+
+# Run the tests that call the real Bright Sky and Nominatim APIs
+uv run pytest -m live
+```
+
 ## Technology Stack
 
 - **MCP Framework:** [mcp Python SDK](https://github.com/modelcontextprotocol/python-sdk) (FastMCP)
