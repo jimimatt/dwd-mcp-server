@@ -1,0 +1,426 @@
+# serializer version: 1
+# name: TestFormatterSnapshots.test_format_alerts
+  dict({
+    'alert_count': 1,
+    'alerts': list([
+      dict({
+        'description': 'Es treten Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) anfangs aus südwestlicher, später aus westlicher Richtung auf.',
+        'effective': 'Mi, 09.12.2026 18:54',
+        'event': 'WINDBÖEN',
+        'event_en': None,
+        'expires': 'Do, 10.12.2026 22:00',
+        'headline': 'Amtliche WARNUNG vor WINDBÖEN',
+        'headline_en': None,
+        'instruction': '''
+          Hinweis auf: umherfliegende leichte Gegenstände. 
+          Handlungsempfehlungen: 
+          lose Gegenstände sichern; z.B. Zelte und Abdeckungen befestigen
+        ''',
+        'onset': 'Do, 10.12.2026 10:00',
+        'regions': list([
+        ]),
+        'severity': 'minor',
+      }),
+    ]),
+  })
+# ---
+# name: TestFormatterSnapshots.test_format_current_weather
+  dict({
+    'cloud_cover_percent': 88,
+    'condition': 'rain',
+    'dew_point_c': 8.74,
+    'feels_like_c': None,
+    'humidity_percent': 98,
+    'icon': 'rain',
+    'precipitation_mm': 0.7,
+    'pressure_hpa': 1004.4,
+    'station_distance_m': 4909,
+    'station_name': 'Aachen-Orsbach',
+    'temperature_c': 9.1,
+    'timestamp': 'Do, 10.12.2026 16:30',
+    'visibility_m': 4206,
+    'wind_direction': 'W',
+    'wind_direction_degrees': 280,
+    'wind_gust_kmh': 40.7,
+    'wind_speed_kmh': 27.0,
+  })
+# ---
+# name: TestFormatterSnapshots.test_format_forecast
+  dict({
+    'daily_summary': list([
+      dict({
+        'condition': 'rain',
+        'date': '2026-12-10',
+        'precipitation_probability_max_percent': 70,
+        'precipitation_total_mm': 1.3,
+        'temp_max_c': 8.2,
+        'temp_min_c': 7.5,
+        'weekday': '2026-12-10',
+      }),
+      dict({
+        'condition': 'rain',
+        'date': '2026-12-11',
+        'precipitation_probability_max_percent': 74,
+        'precipitation_total_mm': 1.1,
+        'temp_max_c': 7.2,
+        'temp_min_c': 6.1,
+        'weekday': '2026-12-11',
+      }),
+    ]),
+    'hourly': list([
+      dict({
+        'cloud_cover_percent': 100,
+        'condition': 'rain',
+        'icon': 'cloudy',
+        'precipitation_mm': 0.4,
+        'precipitation_probability_percent': 70,
+        'temperature_c': 8.2,
+        'timestamp': 'Do, 10.12.2026 21:00',
+        'wind_direction': 'W',
+        'wind_speed_kmh': 25.9,
+      }),
+      dict({
+        'cloud_cover_percent': 100,
+        'condition': 'rain',
+        'icon': 'cloudy',
+        'precipitation_mm': 0.4,
+        'precipitation_probability_percent': 68,
+        'temperature_c': 7.9,
+        'timestamp': 'Do, 10.12.2026 22:00',
+        'wind_direction': 'W',
+        'wind_speed_kmh': 24.1,
+      }),
+      dict({
+        'cloud_cover_percent': 100,
+        'condition': 'rain',
+        'icon': 'cloudy',
+        'precipitation_mm': 0.5,
+        'precipitation_probability_percent': 70,
+        'temperature_c': 7.5,
+        'timestamp': 'Do, 10.12.2026 23:00',
+        'wind_direction': 'W',
+        'wind_speed_kmh': 22.2,
+      }),
+      dict({
+        'cloud_cover_percent': 100,
+        'condition': 'rain',
+        'icon': 'cloudy',
+        'precipitation_mm': 0.4,
+        'precipitation_probability_percent': 71,
+        'temperature_c': 7.2,
+        'timestamp': 'Fr, 11.12.2026 00:00',
+        'wind_direction': 'W',
+        'wind_speed_kmh': 20.4,
+      }),
+      dict({
+        'cloud_cover_percent': 99,
+        'condition': 'rain',
+        'icon': 'cloudy',
+        'precipitation_mm': 0.4,
+        'precipitation_probability_percent': 74,
+        'temperature_c': 6.6,
+        'timestamp': 'Fr, 11.12.2026 01:00',
+        'wind_direction': 'NW',
+        'wind_speed_kmh': 20.4,
+      }),
+      dict({
+        'cloud_cover_percent': 94,
+        'condition': 'rain',
+        'icon': 'cloudy',
+        'precipitation_mm': 0.3,
+        'precipitation_probability_percent': 64,
+        'temperature_c': 6.1,
+        'timestamp': 'Fr, 11.12.2026 02:00',
+        'wind_direction': 'NW',
+        'wind_speed_kmh': 18.5,
+      }),
+    ]),
+    'station_name': 'AACHEN',
+  })
+# ---
+# name: TestFormatterSnapshots.test_format_sources
+  dict({
+    'station_count': 7,
+    'stations': list([
+      dict({
+        'distance_m': 1093,
+        'lat': 50.7827,
+        'lon': 6.0941,
+        'observation_types': 'historical',
+        'station_id': '00003',
+        'station_name': 'Aachen',
+      }),
+      dict({
+        'distance_m': 1248,
+        'lat': 50.78,
+        'lon': 6.1,
+        'observation_types': 'forecast',
+        'station_id': '00003',
+        'station_name': 'AACHEN',
+      }),
+      dict({
+        'distance_m': 4685,
+        'lat': 50.8,
+        'lon': 6.03,
+        'observation_types': 'current',
+        'station_id': '15000',
+        'station_name': 'AACHEN-ORSBACH',
+      }),
+      dict({
+        'distance_m': 4685,
+        'lat': 50.8,
+        'lon': 6.03,
+        'observation_types': 'forecast',
+        'station_id': '15000',
+        'station_name': 'AACHEN-ORSBACH',
+      }),
+      dict({
+        'distance_m': 4908,
+        'lat': 50.7983,
+        'lon': 6.0244,
+        'observation_types': 'historical',
+        'station_id': '15000',
+        'station_name': 'Aachen-Orsbach',
+      }),
+      dict({
+        'distance_m': 4909,
+        'lat': 50.7983,
+        'lon': 6.02439,
+        'observation_types': 'synop',
+        'station_id': '15000',
+        'station_name': 'Aachen-Orsbach',
+      }),
+      dict({
+        'distance_m': 5518,
+        'lat': 50.82,
+        'lon': 6.05,
+        'observation_types': 'forecast',
+        'station_id': None,
+        'station_name': 'AACHEN-RICHTERICH',
+      }),
+    ]),
+  })
+# ---
+# name: TestToolSnapshots.test_find_weather_station
+  dict({
+    'coordinates': dict({
+      'lat': 50.7753,
+      'lon': 6.0839,
+    }),
+    'location_query': 'Aachen',
+    'station_count': 7,
+    'stations': list([
+      dict({
+        'distance_m': 1093,
+        'lat': 50.7827,
+        'lon': 6.0941,
+        'observation_types': 'historical',
+        'station_id': '00003',
+        'station_name': 'Aachen',
+      }),
+      dict({
+        'distance_m': 1248,
+        'lat': 50.78,
+        'lon': 6.1,
+        'observation_types': 'forecast',
+        'station_id': '00003',
+        'station_name': 'AACHEN',
+      }),
+      dict({
+        'distance_m': 4685,
+        'lat': 50.8,
+        'lon': 6.03,
+        'observation_types': 'current',
+        'station_id': '15000',
+        'station_name': 'AACHEN-ORSBACH',
+      }),
+      dict({
+        'distance_m': 4685,
+        'lat': 50.8,
+        'lon': 6.03,
+        'observation_types': 'forecast',
+        'station_id': '15000',
+        'station_name': 'AACHEN-ORSBACH',
+      }),
+      dict({
+        'distance_m': 4908,
+        'lat': 50.7983,
+        'lon': 6.0244,
+        'observation_types': 'historical',
+        'station_id': '15000',
+        'station_name': 'Aachen-Orsbach',
+      }),
+      dict({
+        'distance_m': 4909,
+        'lat': 50.7983,
+        'lon': 6.02439,
+        'observation_types': 'synop',
+        'station_id': '15000',
+        'station_name': 'Aachen-Orsbach',
+      }),
+      dict({
+        'distance_m': 5518,
+        'lat': 50.82,
+        'lon': 6.05,
+        'observation_types': 'forecast',
+        'station_id': None,
+        'station_name': 'AACHEN-RICHTERICH',
+      }),
+    ]),
+  })
+# ---
+# name: TestToolSnapshots.test_get_current_weather
+  dict({
+    'cloud_cover_percent': 88,
+    'condition': 'rain',
+    'coordinates': dict({
+      'lat': 50.7753,
+      'lon': 6.0839,
+    }),
+    'dew_point_c': 8.74,
+    'feels_like_c': None,
+    'humidity_percent': 98,
+    'icon': 'rain',
+    'location_query': 'Aachen',
+    'precipitation_mm': 0.7,
+    'pressure_hpa': 1004.4,
+    'station_distance_m': 4909,
+    'station_name': 'Aachen-Orsbach',
+    'temperature_c': 9.1,
+    'timestamp': 'Do, 10.12.2026 16:30',
+    'visibility_m': 4206,
+    'wind_direction': 'W',
+    'wind_direction_degrees': 280,
+    'wind_gust_kmh': 40.7,
+    'wind_speed_kmh': 27.0,
+  })
+# ---
+# name: TestToolSnapshots.test_get_weather_alerts_for_location
+  dict({
+    'alert_count': 1,
+    'alerts': list([
+      dict({
+        'description': 'Es treten Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) anfangs aus südwestlicher, später aus westlicher Richtung auf.',
+        'effective': 'Mi, 09.12.2026 18:54',
+        'event': 'WINDBÖEN',
+        'event_en': None,
+        'expires': 'Do, 10.12.2026 22:00',
+        'headline': 'Amtliche WARNUNG vor WINDBÖEN',
+        'headline_en': None,
+        'instruction': '''
+          Hinweis auf: umherfliegende leichte Gegenstände. 
+          Handlungsempfehlungen: 
+          lose Gegenstände sichern; z.B. Zelte und Abdeckungen befestigen
+        ''',
+        'onset': 'Do, 10.12.2026 10:00',
+        'regions': list([
+        ]),
+        'severity': 'minor',
+      }),
+    ]),
+    'coordinates': dict({
+      'lat': 50.7753,
+      'lon': 6.0839,
+    }),
+    'location_query': 'Aachen',
+  })
+# ---
+# name: TestToolSnapshots.test_get_weather_forecast
+  dict({
+    'coordinates': dict({
+      'lat': 50.7753,
+      'lon': 6.0839,
+    }),
+    'daily_summary': list([
+      dict({
+        'condition': 'rain',
+        'date': '2026-12-10',
+        'precipitation_probability_max_percent': 70,
+        'precipitation_total_mm': 1.3,
+        'temp_max_c': 8.2,
+        'temp_min_c': 7.5,
+        'weekday': '2026-12-10',
+      }),
+      dict({
+        'condition': 'rain',
+        'date': '2026-12-11',
+        'precipitation_probability_max_percent': 74,
+        'precipitation_total_mm': 1.1,
+        'temp_max_c': 7.2,
+        'temp_min_c': 6.1,
+        'weekday': '2026-12-11',
+      }),
+    ]),
+    'days_requested': 1,
+    'hourly': list([
+      dict({
+        'cloud_cover_percent': 100,
+        'condition': 'rain',
+        'icon': 'cloudy',
+        'precipitation_mm': 0.4,
+        'precipitation_probability_percent': 70,
+        'temperature_c': 8.2,
+        'timestamp': 'Do, 10.12.2026 21:00',
+        'wind_direction': 'W',
+        'wind_speed_kmh': 25.9,
+      }),
+      dict({
+        'cloud_cover_percent': 100,
+        'condition': 'rain',
+        'icon': 'cloudy',
+        'precipitation_mm': 0.4,
+        'precipitation_probability_percent': 68,
+        'temperature_c': 7.9,
+        'timestamp': 'Do, 10.12.2026 22:00',
+        'wind_direction': 'W',
+        'wind_speed_kmh': 24.1,
+      }),
+      dict({
+        'cloud_cover_percent': 100,
+        'condition': 'rain',
+        'icon': 'cloudy',
+        'precipitation_mm': 0.5,
+        'precipitation_probability_percent': 70,
+        'temperature_c': 7.5,
+        'timestamp': 'Do, 10.12.2026 23:00',
+        'wind_direction': 'W',
+        'wind_speed_kmh': 22.2,
+      }),
+      dict({
+        'cloud_cover_percent': 100,
+        'condition': 'rain',
+        'icon': 'cloudy',
+        'precipitation_mm': 0.4,
+        'precipitation_probability_percent': 71,
+        'temperature_c': 7.2,
+        'timestamp': 'Fr, 11.12.2026 00:00',
+        'wind_direction': 'W',
+        'wind_speed_kmh': 20.4,
+      }),
+      dict({
+        'cloud_cover_percent': 99,
+        'condition': 'rain',
+        'icon': 'cloudy',
+        'precipitation_mm': 0.4,
+        'precipitation_probability_percent': 74,
+        'temperature_c': 6.6,
+        'timestamp': 'Fr, 11.12.2026 01:00',
+        'wind_direction': 'NW',
+        'wind_speed_kmh': 20.4,
+      }),
+      dict({
+        'cloud_cover_percent': 94,
+        'condition': 'rain',
+        'icon': 'cloudy',
+        'precipitation_mm': 0.3,
+        'precipitation_probability_percent': 64,
+        'temperature_c': 6.1,
+        'timestamp': 'Fr, 11.12.2026 02:00',
+        'wind_direction': 'NW',
+        'wind_speed_kmh': 18.5,
+      }),
+    ]),
+    'location_query': '50.7753, 6.0839',
+    'station_name': 'AACHEN',
+  })
+# ---

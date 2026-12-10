@@ -5,6 +5,7 @@ import json
 import pytest
 
 
+@pytest.mark.live
 class TestMCPTools:
     """Integration tests for MCP tools.
 

@@ -80,6 +80,7 @@ class TestResolveLocation:
         with pytest.raises(GeocodingError, match="Invalid coordinates"):
             await resolve_location("100.0, 6.0839")  # lat > 90
 
+    @pytest.mark.live
     @pytest.mark.asyncio
     async def test_nominatim_fallback(self) -> None:
         """Test Nominatim fallback for unknown location.
