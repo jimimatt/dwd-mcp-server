@@ -294,7 +294,7 @@ def format_forecast(data: dict[str, Any]) -> dict[str, Any]:
         dominant_condition = max(set(conditions), key=conditions.count) if conditions else None
 
         try:
-            dt = datetime.strptime(date, "%Y-%m-%d %H:%M:%S%z")
+            dt = datetime.strptime(date, "%Y-%m-%d")  # noqa: DTZ007 - only the weekday is used
             weekdays = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]
             weekday = weekdays[dt.weekday()]
         except ValueError:
@@ -330,28 +330,36 @@ def format_alerts(data: dict[str, Any]) -> dict[str, Any]:
     """
     alerts_list = data.get("alerts", [])
 
+    # Bright Sky returns the matched warn cell once at the top level (only for
+    # location-based queries), not per alert.
+    location = data.get("location")
+    regions = (
+        [
+            {
+                "name": location.get("name"),
+                "district": location.get("district"),
+                "state": location.get("state"),
+            }
+        ]
+        if location
+        else []
+    )
+
     formatted_alerts = []
     for alert in alerts_list:
         formatted_alerts.append(
             {
-                "headline": alert.get("headline_de") or alert.get("headline"),
-                "headline_en": alert.get("headline"),
+                "headline": alert.get("headline_de") or alert.get("headline_en"),
+                "headline_en": alert.get("headline_en"),
                 "severity": alert.get("severity"),
-                "event": alert.get("event_de") or alert.get("event"),
-                "event_en": alert.get("event"),
-                "description": alert.get("description_de") or alert.get("description"),
-                "instruction": alert.get("instruction_de") or alert.get("instruction"),
+                "event": alert.get("event_de") or alert.get("event_en"),
+                "event_en": alert.get("event_en"),
+                "description": alert.get("description_de") or alert.get("description_en"),
+                "instruction": alert.get("instruction_de") or alert.get("instruction_en"),
                 "onset": format_timestamp(alert.get("onset")),
                 "expires": format_timestamp(alert.get("expires")),
                 "effective": format_timestamp(alert.get("effective")),
-                "regions": [
-                    {
-                        "name": loc.get("name"),
-                        "district": loc.get("district"),
-                        "state": loc.get("state"),
-                    }
-                    for loc in alert.get("locations", [])
-                ],
+                "regions": regions,
             }
         )
 
