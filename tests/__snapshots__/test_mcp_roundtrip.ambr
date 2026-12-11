@@ -240,6 +240,7 @@
       'input_schema': dict({
         'properties': dict({
           'location': dict({
+            'description': "Ort als Stadtname (z.B. 'Hamburg') oder Koordinaten (z.B. '53.5511,9.9937')",
             'title': 'Location',
             'type': 'string',
           }),
@@ -262,6 +263,7 @@
       'input_schema': dict({
         'properties': dict({
           'location': dict({
+            'description': "Ort als Stadtname (z.B. 'Aachen', 'München') oder Koordinaten (z.B. '50.7753,6.0839')",
             'title': 'Location',
             'type': 'string',
           }),
@@ -294,6 +296,7 @@
               }),
             ]),
             'default': None,
+            'description': 'Optional: Ort als Stadtname oder Koordinaten. Ohne Angabe werden alle Warnungen für Deutschland zurückgegeben.',
             'title': 'Location',
           }),
         }),
@@ -313,10 +316,12 @@
         'properties': dict({
           'days': dict({
             'default': 3,
+            'description': 'Anzahl der Vorhersagetage (1-10, Standard: 3)',
             'title': 'Days',
             'type': 'integer',
           }),
           'location': dict({
+            'description': "Ort als Stadtname (z.B. 'Köln', 'Berlin') oder Koordinaten (z.B. '50.9375,6.9603')",
             'title': 'Location',
             'type': 'string',
           }),

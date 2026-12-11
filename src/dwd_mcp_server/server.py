@@ -5,6 +5,7 @@ import os
 from typing import Annotated
 
 from mcp.server.mcpserver import MCPServer
+from pydantic import Field
 
 from dwd_mcp_server.brightsky_client import (
     BRIGHTSKY_BASE_URL,
@@ -29,7 +30,7 @@ client = BrightSkyClient(base_url=os.environ.get("BRIGHTSKY_BASE_URL", BRIGHTSKY
 async def get_current_weather(
     location: Annotated[
         str,
-        "Ort als Stadtname (z.B. 'Aachen', 'München') oder Koordinaten (z.B. '50.7753,6.0839')",
+        Field(description="Ort als Stadtname (z.B. 'Aachen', 'München') oder Koordinaten (z.B. '50.7753,6.0839')"),
     ],
 ) -> str:
     """Aktuelles Wetter für einen Ort abrufen.
@@ -58,11 +59,11 @@ async def get_current_weather(
 async def get_weather_forecast(
     location: Annotated[
         str,
-        "Ort als Stadtname (z.B. 'Köln', 'Berlin') oder Koordinaten (z.B. '50.9375,6.9603')",
+        Field(description="Ort als Stadtname (z.B. 'Köln', 'Berlin') oder Koordinaten (z.B. '50.9375,6.9603')"),
     ],
     days: Annotated[
         int,
-        "Anzahl der Vorhersagetage (1-10, Standard: 3)",
+        Field(description="Anzahl der Vorhersagetage (1-10, Standard: 3)"),
     ] = 3,
 ) -> str:
     """Wettervorhersage für einen Ort abrufen.
@@ -92,8 +93,10 @@ async def get_weather_forecast(
 async def get_weather_alerts(
     location: Annotated[
         str | None,
-        "Optional: Ort als Stadtname oder Koordinaten."
-        " Ohne Angabe werden alle Warnungen für Deutschland zurückgegeben.",
+        Field(
+            description="Optional: Ort als Stadtname oder Koordinaten."
+            " Ohne Angabe werden alle Warnungen für Deutschland zurückgegeben."
+        ),
     ] = None,
 ) -> str:
     """Amtliche Wetterwarnungen abrufen.
@@ -130,7 +133,7 @@ async def get_weather_alerts(
 async def find_weather_station(
     location: Annotated[
         str,
-        "Ort als Stadtname (z.B. 'Hamburg') oder Koordinaten (z.B. '53.5511,9.9937')",
+        Field(description="Ort als Stadtname (z.B. 'Hamburg') oder Koordinaten (z.B. '53.5511,9.9937')"),
     ],
 ) -> str:
     """Nächstgelegene DWD-Wetterstationen finden.
