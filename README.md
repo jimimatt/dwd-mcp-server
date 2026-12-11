@@ -144,7 +144,7 @@ pytest
 ```
 
 The default run is offline: Bright Sky responses are served from recorded JSON
-fixtures in `tests/fixtures/brightsky/` through an `httpx.MockTransport`, and tool
+test data in `tests/test_data/brightsky/` through an `httpx.MockTransport`, and tool
 outputs are compared against [syrupy](https://github.com/syrupy-project/syrupy)
 snapshots in `tests/__snapshots__/`.
 

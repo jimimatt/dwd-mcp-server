@@ -1,6 +1,6 @@
 """Offline tests for the Bright Sky client and MCP tools.
 
-HTTP traffic is served from recorded fixtures (see ``conftest.py``); outputs
+HTTP traffic is served from recorded responses (see ``helpers.py``); outputs
 are compared against syrupy snapshots in ``__snapshots__``. Run
 ``uv run pytest --snapshot-update`` to accept an intended output change.
 """
@@ -22,7 +22,7 @@ from dwd_mcp_server.brightsky_client import (
     format_sources,
 )
 
-from .conftest import ClientFactory, RecordingTransport, load_fixture
+from .helpers import ClientFactory, RecordingTransport, load_test_data
 
 if TYPE_CHECKING:
     from syrupy.assertion import SnapshotAssertion
@@ -39,7 +39,7 @@ class TestClientRequests:
 
         result = await client.get_current_weather(*AACHEN)
 
-        assert result == load_fixture("current_weather_aachen.json")
+        assert result == load_test_data("current_weather_aachen.json")
         (request,) = brightsky_transport.requests
         assert request.method == "GET"
         assert request.url.path == "/current_weather"
@@ -112,16 +112,16 @@ class TestFormatterSnapshots:
     """Formatters applied to recorded responses."""
 
     def test_format_current_weather(self, snapshot: SnapshotAssertion) -> None:
-        assert format_current_weather(load_fixture("current_weather_aachen.json")) == snapshot
+        assert format_current_weather(load_test_data("current_weather_aachen.json")) == snapshot
 
     def test_format_forecast(self, snapshot: SnapshotAssertion) -> None:
-        assert format_forecast(load_fixture("weather_aachen.json")) == snapshot
+        assert format_forecast(load_test_data("weather_aachen.json")) == snapshot
 
     def test_format_alerts(self, snapshot: SnapshotAssertion) -> None:
-        assert format_alerts(load_fixture("alerts_aachen.json")) == snapshot
+        assert format_alerts(load_test_data("alerts_aachen.json")) == snapshot
 
     def test_format_alerts_without_location_has_no_regions(self) -> None:
-        data = load_fixture("alerts_aachen.json")
+        data = load_test_data("alerts_aachen.json")
         del data["location"]
 
         (alert,) = format_alerts(data)["alerts"]
@@ -129,7 +129,7 @@ class TestFormatterSnapshots:
         assert alert["regions"] == []
 
     def test_format_alerts_falls_back_to_english(self) -> None:
-        data = load_fixture("alerts_aachen.json")
+        data = load_test_data("alerts_aachen.json")
         for key in ("headline_de", "event_de", "description_de", "instruction_de"):
             del data["alerts"][0][key]
 
@@ -141,12 +141,12 @@ class TestFormatterSnapshots:
         assert alert["instruction"].startswith("Hazard(s) to expect")
 
     def test_format_sources(self, snapshot: SnapshotAssertion) -> None:
-        assert format_sources(load_fixture("sources_aachen.json")) == snapshot
+        assert format_sources(load_test_data("sources_aachen.json")) == snapshot
 
 
 @pytest.mark.usefixtures("offline_server")
 class TestToolSnapshots:
-    """MCP tools end to end, with the network replaced by fixtures."""
+    """MCP tools end to end, with the network replaced by recorded responses."""
 
     @pytest.mark.asyncio
     async def test_get_current_weather(self, snapshot: SnapshotAssertion) -> None:
