@@ -15,7 +15,7 @@ if TYPE_CHECKING:
 def _handle_shutdown(signum: int, _frame: FrameType | None) -> None:
     """Handle shutdown signals gracefully."""
     sig_name = signal.Signals(signum).name
-    click.echo(f"\nReceived {sig_name}, shutting down...")
+    click.echo(f"\nReceived {sig_name}, shutting down...", err=True)
     sys.exit(0)
 
 

@@ -1,11 +1,13 @@
 """FastMCP Server for DWD weather data via Bright Sky API."""
 
 import json
+import os
 from typing import Annotated
 
 from mcp.server.mcpserver import MCPServer
 
 from dwd_mcp_server.brightsky_client import (
+    BRIGHTSKY_BASE_URL,
     BrightSkyClient,
     BrightSkyError,
     format_alerts,
@@ -18,8 +20,9 @@ from dwd_mcp_server.geocoding import GeocodingError, resolve_location
 # Initialize MCP server
 mcp = MCPServer("DWD Weather Server")
 
-# Initialize Bright Sky client
-client = BrightSkyClient()
+# Initialize Bright Sky client. BRIGHTSKY_BASE_URL can point the server at another
+# Bright Sky instance (e.g. a self-hosted one, or a local fake in tests).
+client = BrightSkyClient(base_url=os.environ.get("BRIGHTSKY_BASE_URL", BRIGHTSKY_BASE_URL))
 
 
 @mcp.tool()
