@@ -148,6 +148,12 @@ test data in `tests/test_data/brightsky/` through an `httpx.MockTransport`, and 
 outputs are compared against [syrupy](https://github.com/syrupy-project/syrupy)
 snapshots in `tests/__snapshots__/`.
 
+`tests/test_mcp_roundtrip.py` talks to the server over MCP the way a host like
+Claude does: once in-process through the SDK client, and once by launching
+`dwd-mcp-server start` as a subprocess and exchanging JSON-RPC over stdio. The
+subprocess is pointed at a local fake Bright Sky server via the
+`BRIGHTSKY_BASE_URL` environment variable (default: `https://api.brightsky.dev`).
+
 ```bash
 # Accept an intended change in the formatted output
 uv run pytest --snapshot-update
