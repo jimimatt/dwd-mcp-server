@@ -11,6 +11,10 @@ updates:
       day: "monday"
       time: "06:00"
       timezone: "Europe/Berlin"
+    # Also update transitive packages from uv.lock (e.g. anyio, starlette),
+    # not only the ones listed in pyproject.toml.
+    allow:
+      - dependency-type: "all"
     cooldown:
       default-days: 3 # skip releases younger than 3 days
     groups:
@@ -27,7 +31,7 @@ updates:
       prefix: "deps"
     labels:
       - "dependencies"
-      - "python"
+      - "python:uv"
 
   # pre-commit hook revisions (.pre-commit-config.yaml)
   - package-ecosystem: "pre-commit"
